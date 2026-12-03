@@ -1,0 +1,259 @@
+{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 USER\u8217'S MANUAL\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Version 1.14i\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Real-Time Clock Management for Commodore 64/128\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 CMD \u8226 ? Ultimate \u8226 ? sd2iec/uIEC \u8226 ? Internet Time\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Programmed by T. Christoph\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Project Documentation Edition\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 About This Edition\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS V1.14i is a machine-language utility for finding, viewing and synchronizing real-time clocks used with Commodore systems. It combines support for classic CMD RTC hardware with Ultimate-family clocks, RTC-equipped sd2iec/uIEC devices, and optional Internet time obtained through an Ultimate network connection.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Note: The implementation source and complete machine-code listing are intentionally not reproduced in this user manual. The Technical Reference explains the system-level behavior without requiring programming knowledge.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Document Conventions\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Keys to press are shown in capitals, such as RETURN, Y, N, X, + and -.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Screen messages are reproduced in fixed-width type where useful.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? DEV means an IEC device number. RTC-TOOLS scans IEC device numbers 8 through 30.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? PORT means Commodore control port 1 or control port 2.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Displayed time means the running date and time shown on the RTC-TOOLS main menu.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Detected clocks are the RTC devices found by the most recent Search for RTC Devices operation.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? UTC offset means the signed difference between local time and Coordinated Universal Time.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Table of Contents\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 1: General Information\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 2: Getting Started\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 3: Main Menu and Supported Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 4: Searching and Viewing RTC Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 5: Setting and Updating Clocks\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 6: Internet Time and RTC CONFIG\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 7: Troubleshooting\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 8: Technical Reference\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Appendix A: Quick Reference\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Appendix B: Messages and Status Text\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Before You Begin\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Remove ordinary joysticks before running a full RTC search. Control ports are actively tested for SmartMouse/SmartTrack-family RTC hardware.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Leave a CMD SmartMouse or SmartTrack connected if you want its RTC detected.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Make sure all RTC-containing IEC devices are powered, connected and assigned unique device numbers.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Use a writable program disk/image if you want RTC-TOOLS to create and maintain RTC CONFIG for Internet Time.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Check the displayed time carefully before using Adopt Displayed Time or Update One Clock.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 1 General Information\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Introduction and Purpose\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 A Commodore system can contain several independent real-time clocks. A CMD hard drive, FD-series drive, RAMLink, SmartMouse/SmartTrack, Ultimate-family system, or an RTC-equipped sd2iec/uIEC may each keep its own date and time. RTC-TOOLS provides one consistent interface for finding, comparing and updating those clocks.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Detect supported RTC devices.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Maintain a running reference date/time on the main menu.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? View each detected RTC and, when available, its device information.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Set the displayed date/time manually.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Write the displayed time to all detected clocks or to one selected clock.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Use Internet/NTP time through an Ultimate network connection.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Store a persistent UTC offset in RTC CONFIG.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Supported RTC Families\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The supported-device list is alphabetically arranged and includes:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? CMD FD-2000 / FD-4000 / GFD-4000 RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? CMD HD-SERIES RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? CMD RAMLINK / RAMLINK/XL RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? CMD SMARTMOUSE RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? CMD SMARTTRACK RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? SD2IEC / UIEC RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? ULTIMATE 64 / C64 ULTIMATE RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Note: A responding IEC device is not automatically counted as an RTC. RTC-TOOLS separately tests whether a valid clock can be read.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 PAL and NTSC Operation\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS detects PAL or NTSC operation at startup. The label PAL or NTSC appears near the lower-right of normal program screens but does not appear on the initial PLEASE WAIT screen.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The detected video standard is also used to keep software timing correct. The main-menu reference clock advances at 50 jiffies per second on PAL and 60 jiffies per second on NTSC. Startup clock-running tests and five-second transient messages use the appropriate timing for the machine.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Important Limits\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? The displayed date range is intended for years 2000 through 2099.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? IEC searches cover device numbers 8 through 30.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Internet Time requires an Ultimate-family system with Command Interface/network support enabled.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? The configured UTC offset is an effective offset. RTC-TOOLS does not automatically apply daylight-saving-time rules.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? This edition is intended for C64 operation and for a Commodore 128 running in C64 mode.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 2 Getting Started\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Loading and Starting RTC-TOOLS\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS is supplied as a normal Commodore PRG with a BASIC entry point. From the device containing the program:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 LOAD\u8221"RTC-TOOLS-V1.14I\u8221",8\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RUN\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Note: Substitute the actual device number if the program disk is not device 8.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 PLEASE WAIT Screen\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Immediately after RUN, RTC-TOOLS displays PLEASE WAIT while initialization takes place. No green divider bars or PAL/NTSC indicator are shown on this screen.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 What Happens at Startup\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Startup is ordered so a usable time-zone offset exists before Internet time is attempted:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? RTC-TOOLS determines the IEC device from which the program was loaded.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? It looks for the RTC CONFIG sequential file on that device.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? If RTC CONFIG is absent and the disk is writable, RTC-TOOLS creates it with a default offset of UTC +00:00.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? If a valid config is available, Internet/NTP time may be attempted through an Ultimate network interface.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? If Internet time is unavailable, RTC-TOOLS falls back to its normal running-clock discovery.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? The first usable time becomes the reference for the running main-menu display.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Recommended First Session\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Let RTC-TOOLS reach the main menu.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Choose List Supported RTC Devices to review the supported families.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Choose Search for RTC Devices and run a complete search.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Choose View Detected Clocks to compare the hardware clocks.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Open Internet Time and set the correct UTC offset for your location.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Use Get Time from Internet if an Ultimate network connection is available.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Only then use an update option if you intend to change hardware RTCs.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 3 Main Menu and Supported Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Main Menu\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The bottom prompt is centered and reads PRESS A KEY <1-8> FOR SELECTION.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 List Supported RTC Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Option 1 is informational. It displays the RTC families understood by the current program. The list is single-spaced and alphabetically arranged. Press any key to return to the main menu.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The Live Reference Clock\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The clock displayed on the main menu is an internal software reference clock. RTC-TOOLS establishes an initial reference value from Internet time or from a running hardware RTC, then advances that displayed time using the C64 jiffy clock.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The main-menu display is not a continuous once-per-second reread of a hardware RTC. RTC-TOOLS periodically resynchronizes from its startup source while appropriate, but a manually overridden displayed time remains under software control.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Note: Because PAL and NTSC use different jiffy rates, RTC-TOOLS adjusts the software-clock rate automatically so one displayed second corresponds to one real second on either video standard.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 4 Searching and Viewing RTC Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Starting a Search\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Choose Option 2, SEARCH FOR RTC DEVICES. Before the scan begins, RTC-TOOLS displays connection warnings. Confirm that ordinary joysticks are removed, SmartMouse/SmartTrack hardware remains connected if desired, and all RTC-containing IEC devices are connected.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The bottom prompt reads  TO SEARCH OR  TO CANCEL. Press Y to start or N to cancel. Once Y is pressed, the warning text is removed and the active scanning display moves into the scan area.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Visible Scan Phases\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The scanning line is indented and shows the current phase. Live found-device/result lines are also indented one character for consistent alignment. Depending on connected hardware, you will see phases such as:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: ULTIMATE RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: CONTROL PORT 1\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: CONTROL PORT 2\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: CMD IEC RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: SD2IEC / UIEC RTC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Progress dots are displayed beneath the scanning line. The dot row is reset before the sd2iec/uIEC phase so that progress for the second IEC pass is visible.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Scan Completion and Summary\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 When the scan is finished, residual progress dots and scan-phase text are cleared and the status becomes:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: COMPLETE\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The summary then reports separate counts for CMD IEC devices, CMD Smart devices, Ultimate-family devices, sd2iec/uIEC devices, and the total number of RTC devices found.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 View Detected Clocks\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Option 3 reads the devices in the current detected list and displays their clock values. The numbered device lines align with the left edge of the DETECTED RTC DEVICES heading. If the list is longer than one screen, RTC-TOOLS continues on additional pages.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 A detected device that cannot be read at viewing time is reported with a read failure rather than being silently removed from the list.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 5 Setting and Updating Clocks\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Set Date and Time\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Option 4 changes the displayed reference date/time. It does not immediately write any hardware RTC. Use the adjustment controls or typed-entry mode to set a correct working value before performing clock updates.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? + increases the selected field. Holding + repeats the adjustment until the key is released.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? - decreases the selected field. Holding - repeats the adjustment until the key is released.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? RETURN accepts the displayed date/time as indicated on screen.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? T enters typed-entry mode for day, month, date, year, hour, minute, second and AM/PM values.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? X returns to the previous menu without accepting the displayed changes or updating an RTC. \u8226 ? The screen identifies this control as  RETURN TO PREVIOUS MENU. \u8226 ? Invalid calendar values are rejected.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Adopt Displayed Time for All Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Option 5 writes the displayed reference time to every RTC in the current detected list. Device/result lines are indented one character for consistent alignment. Use it only after a fresh search and after checking the displayed time carefully.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Each device is written and read back. RTC-TOOLS allows a small time window during verification because a real RTC may advance while the transaction is being checked. When the operation finishes, the centered completion message ADOPTION COMPLETE is displayed.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Update One Clock\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Option 6 lists detected RTCs and lets you update one selected device. The bottom prompt reads <0> FOR MAIN MENU OR SELECT RTC NUMBER. Enter the RTC number to update, or enter 0 and press RETURN to return to the main menu without updating a clock. After an update, the selected-device line is shown above RTC UPDATE OK or RTC UPDATE FAILED. This is useful for testing a repaired clock, synchronizing only one device, or avoiding changes to other independent RTCs.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Supported Update Paths\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? CMD IEC RTCs use the established CMD clock protocol.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? SmartMouse/SmartTrack-family RTCs use the control-port RTC protocol.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Ultimate-family RTCs use the Ultimate Command Interface SET_TIME function when allowed by Ultimate configuration.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? sd2iec/uIEC RTCs use the firmware T-WI ISO-format time command and are read back with T-RI.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Note: Ultimate firmware can prohibit date setting. In that case RTC-TOOLS reports the update as failed rather than claiming success.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 6 Internet Time and RTC CONFIG\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Overview\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS supports optional Internet time. An Ultimate-family system can provide network access through the Ultimate Command Interface. RTC-TOOLS can request a base NTP time, apply the configured UTC offset, and use the resulting local date/time as its reference clock.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Internet Time Menu\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The Internet Time menu contains three choices: GET TIME FROM INTERNET, CHANGE UTC OFFSET, and RETURN TO MAIN MENU. The three option numbers are aligned vertically, and the centered bottom prompt reads PRESS A KEY <1-3> FOR SELECTION.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The CURRENT UTC OFFSET line is centered and shows the effective time-zone offset that will be applied to UTC obtained from the Internet. The UTC value determines the local time zone used by RTC-TOOLS. Set it correctly for your location before synchronizing.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Examples: Mountain Standard Time uses UTC -07:00; Mountain Daylight Time uses UTC -06:00.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 When waiting for an NTP time-server reply, RTC-TOOLS allows 120 video jiffies before treating the request as unanswered. This is approximately 2.0 seconds on NTSC systems and 2.4 seconds on PAL systems. Lower-level Ultimate interface operations have their own safeguards, so a stalled interface can take somewhat longer than the normal NTP-reply timeout.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC CONFIG\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The time-zone setting is stored in a small sequential file named RTC CONFIG on the same IEC device from which RTC-TOOLS was loaded. Startup checks this file before Internet/NTP access.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 If the file does not exist and the disk/image is writable, RTC-TOOLS creates a valid config with UTC +00:00. A missing config therefore does not prevent Internet Time from having a usable offset.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Changing the UTC Offset\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Choose CHANGE UTC OFFSET. The offset changes in 15-minute increments so half-hour and quarter-hour time zones are supported. The editor displays USE <+> OR <-> TO CHANGE BY 15 MINUTES and  ACCEPT  CANCEL.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? + increases the UTC offset by 15 minutes. Holding + repeats the 15-minute adjustment after a short initial delay; releasing the key stops the repeat.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? - decreases the UTC offset by 15 minutes. Holding - repeats the 15-minute adjustment after a short initial delay; releasing the key stops the repeat.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? RETURN accepts the value and immediately writes it to RTC CONFIG.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? X cancels and restores the value that was present when the editor was opened.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 When + or - is pressed or held, only the UTC value itself is repainted. The rest of the screen is left unchanged. A new repeat sequence requires a new + or - keypress after the previous key has been released.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Saving and Status Messages\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 When RETURN accepts a changed offset, RTC-TOOLS briefly displays SAVING RTC CONFIG. A successful save is followed by RTC CONFIG SAVED. A failed save is followed by RTC CONFIG SAVE FAILED and the actual drive/DOS error status when available.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Internet Time status and error messages are centered in the lower status area. Completed messages remain visible for approximately five real seconds and then clear automatically. The timeout is PAL/NTSC aware.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Internet/NTP Synchronization\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Choose GET TIME FROM INTERNET to manually request Internet time. RTC-TOOLS contacts an NTP server through the Ultimate network interface, obtains UTC, applies the configured offset, and updates the displayed reference time if the request succeeds. If the NTP server does not answer, the normal reply wait times out after about 2.0 seconds on NTSC or 2.4 seconds on PAL.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Internet/NTP synchronization is also eligible during startup. If the network path is unavailable, RTC-TOOLS continues into its normal hardware-clock discovery instead of blocking startup indefinitely.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Note: The configured offset is the effective UTC offset. If daylight-saving time changes in your location, update the offset manually.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SEQ File Behavior\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC CONFIG is deliberately a SEQ file rather than a REL file so it remains broadly compatible with Commodore drives, CMD devices, VICE disk images and sd2iec/uIEC environments. The record contains a small signature, format version, signed offset and checksum.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 7 Troubleshooting\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 No RTC Devices Are Found\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Confirm ordinary joysticks are removed before the search.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Confirm SmartMouse/SmartTrack hardware is connected to the port being tested.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Confirm IEC devices are powered and assigned unique device numbers from 8 through 30.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Check the IEC cable chain for a device holding the bus.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Remember that a detected device may legitimately report NO RTC if no clock is installed.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Drive Error Light While Using Internet Time\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS uses the program disk/image to load and store RTC CONFIG. The image must be writable if the config has to be created or changed. If a disk error occurs, the Internet Time screen can display the DOS error channel beneath the menu after a blank line.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Common examples include FILE NOT FOUND on a first probe, WRITE PROTECT ON for a read-only image, or a disk-full/file-system error. Normal first-run file absence is handled by creating RTC CONFIG with UTC +00:00.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC CONFIG Does Not Retain the Offset\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Make sure you press RETURN in the UTC editor; X deliberately cancels.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Wait for RTC CONFIG SAVED before leaving the editor.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Use the same writable disk image when testing persistence. A newly downloaded D64 or D1M does not inherit RTC CONFIG from an older image.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Exit and re-enter Internet Time to force the persisted config to be reread.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Internet Time Is Unavailable\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Confirm the Ultimate Command Interface is enabled.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Confirm the Ultimate has a working network connection and DNS access.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Confirm the configured UTC offset is reasonable.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? If the time server does not respond, the normal NTP reply wait ends after approximately 2.0 seconds on NTSC or 2.4 seconds on PAL. \u8226 ? If Internet time fails, verify that normal hardware-clock startup still works; the network feature is intended to fail safely.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Ultimate RTC Cannot Be Updated\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The Ultimate firmware can prohibit date/time changes. Enable the appropriate Ultimate date/time setting before retrying. RTC-TOOLS treats a prohibited write as a failure.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 sd2iec/uIEC RTC Problems\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS first identifies sd2iec/uIEC firmware and then uses T-RI/T-WI clock commands. Not every sd2iec hardware build includes an RTC. A device without RTC support is not counted as an RTC device.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Section 8 Technical Reference\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Reference-Time Priority\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-TOOLS establishes a usable UTC offset/config before time discovery. It can then attempt Internet/NTP time through an Ultimate network interface. If that path fails, startup falls back to running hardware RTC discovery. The resulting reference value initializes the software clock displayed on the main menu.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Ultimate Command Interface\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Ultimate support is accessed directly through the Command Interface rather than by pretending the Ultimate RTC is an IEC disk clock. RTC-TOOLS can read the Ultimate clock, qualify it as running, include it in searches, and update it when firmware policy allows.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 sd2iec/uIEC RTC Interface\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC-equipped sd2iec/uIEC devices expose ISO-format clock commands. RTC-TOOLS identifies compatible firmware, reads time with T-RI and writes time with T-WI followed by an ISO date/time value. The firmware handles the underlying RTC hardware.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Config Record\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC CONFIG uses a compact eight-byte record:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Search Counts\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The completed search keeps separate category counts for CMD IEC devices, CMD Smart devices, Ultimate-family devices and sd2iec/uIEC devices. RTC DEVICES FOUND is the overall detected RTC total.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Clock Write Verification\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Clock writes are followed by readback where the device protocol supports it. A small forward time tolerance is allowed because the clock continues to run while the write/read transaction completes.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Appendix A Quick Reference\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Main Menu\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Internet Time\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 UTC Offset Editor\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Search Preparation\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Remove ordinary joysticks.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Leave SmartMouse/SmartTrack connected if it should be detected.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Connect and power all RTC-containing IEC devices.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u8226 ? Press Y to scan or N to cancel.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Appendix B Messages and Status Text\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Key | Function\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 1 | LIST SUPPORTED RTC DEVICES\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 2 | SEARCH FOR RTC DEVICES\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 3 | VIEW DETECTED CLOCKS\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 4 | SET DATE AND TIME\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 5 | ADOPT DISPLAYED TIME FOR ALL DEVICES\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 6 | UPDATE ONE CLOCK\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 7 | INTERNET TIME\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 8 | RETURN TO BASIC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Key | Function\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 1 | GET TIME FROM INTERNET\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 2 | CHANGE UTC OFFSET\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 3 | RETURN TO MAIN MENU\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Offset | Meaning\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 0-3 | ASCII RTCI signature\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 4 | Format version (1)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 5-6 | Signed UTC offset in minutes, little-endian\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 7 | XOR checksum of bytes 0-6\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 1 | List Supported RTC Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 2 | Search for RTC Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 3 | View Detected Clocks\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 4 | Set Date and Time\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 5 | Adopt Displayed Time for All Devices\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 6 | Update One Clock\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 7 | Internet Time\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 8 | Return to BASIC\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 1 | Get Time from Internet\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 2 | Change UTC Offset\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 3 | Return to Main Menu\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab Increase 15 minutes; hold to repeat\par}
+{\pard \ql \f0 \sa180 \li360 \fi-360 \bullet \tx360\tab Decrease 15 minutes; hold to repeat\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RETURN | Accept and save\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 X | Cancel without saving\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Message | Meaning\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 PLEASE WAIT | Startup initialization is in progress.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 SCANNING: COMPLETE | The full RTC device search has finished.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC CONFIG SAVED. | The UTC offset config write completed.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC CONFIG SAVE FAILED. | The config could not be written; a DOS error may be shown underneath.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 INTERNET TIME UPDATED. | An Internet/NTP request succeeded and the displayed reference time was updated.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 INTERNET TIME UNAVAILABLE. | The Internet/NTP path did not produce a usable time.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 TIMEZONE NOT CONFIGURED | No valid persisted UTC offset was loaded.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 CLOCK READ FAILED | A previously detected RTC could not be read at that moment.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC UPDATE OK | The selected hardware RTC update and verification succeeded.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 RTC UPDATE FAILED | The write or verification did not complete successfully.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 ADOPTION COMPLETE | Adopt Displayed Time finished processing the detected RTC devices.\par}
+}

@@ -1,0 +1,18 @@
+RTC-TOOLS V1.14i USER'S MANUAL - BOOKLET PRINTING
+=====================================================
+
+The booklet PDF is already imposed in booklet page order.
+
+Recommended printing:
+  Paper: US Letter (8.5 x 11 in)
+  Orientation: Landscape
+  Printing: Two-sided / duplex
+  Flip: Short edge
+  Scaling: Actual size / 100%
+
+After printing, stack the sheets in output order, fold the stack in half,
+and staple along the fold if desired.
+
+The source manual contains 17 half-letter pages. The booklet edition pads
+the document to 20 pages with three intentional blanks so the signatures
+fold into the correct order.
